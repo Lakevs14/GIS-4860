@@ -1,0 +1,266 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Flood Hazard Mapping Methodology - AHP-GIS Approach</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background-color: white;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                color: #2c3e50;
+                text-align: center;
+                border-bottom: 2px solid #3498db;
+                padding-bottom: 10px;
+            }
+            h2 {
+                color: #2980b9;
+                margin-top: 30px;
+            }
+            .flowchart {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin: 30px 0;
+            }
+            .step {
+                background-color: #ecf0f1;
+                border: 2px solid #3498db;
+                border-radius: 8px;
+                padding: 15px;
+                margin: 10px 0;
+                width: 80%;
+                text-align: center;
+                position: relative;
+            }
+            .step:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                bottom: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 20px;
+                background-color: #3498db;
+            }
+            .step-title {
+                font-weight: bold;
+                color: #2c3e50;
+                margin-bottom: 10px;
+            }
+            .step-content {
+                color: #34495e;
+            }
+            .sub-steps {
+                margin-left: 20px;
+                margin-top: 10px;
+            }
+            .sub-step {
+                background-color: #d6eaf8;
+                border: 1px solid #85c1e9;
+                border-radius: 5px;
+                padding: 8px;
+                margin: 5px 0;
+            }
+            .data-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            .data-table th, .data-table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            .data-table th {
+                background-color: #3498db;
+                color: white;
+            }
+            .data-table tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+            .highlight {
+                background-color: #fffacd;
+                padding: 2px 4px;
+                border-radius: 3px;
+            }
+            .note {
+                background-color: #e8f4fc;
+                border-left: 4px solid #3498db;
+                padding: 10px;
+                margin: 15px 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Flood Hazard Mapping Methodology: GIS-based AHP Approach</h1>
+            
+            <div class="note">
+                <p>This diagram outlines the methodology used in the study "Flood hazard mapping using GIS-based AHP approach for Krishna River basin" by Vashist & Singh (2024).</p>
+            </div>
+            
+            <h2>Methodology Flowchart</h2>
+            <div class="flowchart">
+                <div class="step">
+                    <div class="step-title">Step 1: Data Collection</div>
+                    <div class="step-content">
+                        Acquisition of spatial data from various sources:
+                        <div class="sub-steps">
+                            <div class="sub-step">Digital Elevation Model (SRTM, 30m resolution) - USGS Earth Explorer</div>
+                            <div class="sub-step">Landsat images (30m resolution) - Google Earth Engine & USGS</div>
+                            <div class="sub-step">Rainfall data (0.25°×0.25° grid) - Indian Meteorological Department</div>
+                            <div class="sub-step">Soil data (0.083°×0.083° grid) - Food and Agricultural Organization</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Step 2: Preparation of Thematic Layers</div>
+                    <div class="step-content">
+                        Processing raw data to create nine flood hazard indicators:
+                        <div class="sub-steps">
+                            <div class="sub-step">Topographical Wetness Index (TWI)</div>
+                            <div class="sub-step">Elevation</div>
+                            <div class="sub-step">Slope</div>
+                            <div class="sub-step">Rainfall</div>
+                            <div class="sub-step">Land Use/Land Cover (LULC)</div>
+                            <div class="sub-step">Normalized Difference Wetness Index (NDWI)</div>
+                            <div class="sub-step">Distance from River (River_D)</div>
+                            <div class="sub-step">Soil Type</div>
+                            <div class="sub-step">Drainage Density</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Step 3: Analytic Hierarchy Process (AHP)</div>
+                    <div class="step-content">
+                        Application of AHP methodology to determine weights for each indicator:
+                        <div class="sub-steps">
+                            <div class="sub-step">Create Pairwise Comparison Matrix (PCM) using Saaty's scale</div>
+                            <div class="sub-step">Calculate weights using Eigenvalue method</div>
+                            <div class="sub-step">Check Consistency Ratio (CR < 0.1)</div>
+                            <div class="sub-step">Assign class ratings (1-5) to each indicator category</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Step 4: GIS Integration & Weighted Overlay</div>
+                    <div class="step-content">
+                        Combine thematic layers in ArcGIS using weighted overlay method:
+                        <div class="sub-steps">
+                            <div class="sub-step">Apply calculated weights to each thematic layer</div>
+                            <div class="sub-step">Use formula: Weighted Overlay = Σ(W_i × l_i)</div>
+                            <div class="sub-step">Where W_i is weight and l_i is indicator rating</div>
+                            <div class="sub-step">Generate flood hazard index map</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Step 5: Hazard Zonation & Classification</div>
+                    <div class="step-content">
+                        Classification of flood hazard map into three categories:
+                        <div class="sub-steps">
+                            <div class="sub-step">Low Hazard Zone</div>
+                            <div class="sub-step">Moderate Hazard Zone</div>
+                            <div class="sub-step">High Hazard Zone</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Step 6: Validation & Sensitivity Analysis</div>
+                    <div class="step-content">
+                        Assessment of model accuracy and robustness:
+                        <div class="sub-steps">
+                            <div class="sub-step">Compare results with government situation reports</div>
+                            <div class="sub-step">Perform sensitivity analysis by excluding key indicators</div>
+                            <div class="sub-step">Identify most influential indicators (Rainfall & River_D)</div>
+                            <div class="sub-step">Quantify impact of indicator removal on hazard zones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Key Indicators and Their Weights</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Indicator</th>
+                        <th>Weight (%)</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rainfall</td>
+                        <td>18.07%</td>
+                        <td>Gridded rainfall data interpolated using IDW method</td>
+                    </tr>
+                    <tr>
+                        <td>Distance from River (River_D)</td>
+                        <td>17.65%</td>
+                        <td>Proximity to river channels, higher risk closer to rivers</td>
+                    </tr>
+                    <tr>
+                        <td>Drainage Density</td>
+                        <td>15.53%</td>
+                        <td>Total stream length per unit area</td>
+                    </tr>
+                    <tr>
+                        <td>Elevation</td>
+                        <td>12.40%</td>
+                        <td>Lower elevations more prone to flooding</td>
+                    </tr>
+                    <tr>
+                        <td>Slope</td>
+                        <td>9.85%</td>
+                        <td>Gentle slopes retain more water</td>
+                    </tr>
+                    <tr>
+                        <td>LULC</td>
+                        <td>8.23%</td>
+                        <td>Land use categories affecting runoff and infiltration</td>
+                    </tr>
+                    <tr>
+                        <td>TWI</td>
+                        <td>7.30%</td>
+                        <td>Topographic wetness index indicating water accumulation</td>
+                    </tr>
+                    <tr>
+                        <td>NDWI</td>
+                        <td>5.69%</td>
+                        <td>Normalized Difference Water Index for surface water detection</td>
+                    </tr>
+                    <tr>
+                        <td>Soil Type</td>
+                        <td>5.28%</td>
+                        <td>Soil composition affecting infiltration rates</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="note">
+                <p><strong>Note:</strong> The study found that 30% of the Krishna River basin area is in high flood hazard zone, 47% in moderate, and 23% in low hazard zone. The methodology was validated against government reports with good agreement.</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    
